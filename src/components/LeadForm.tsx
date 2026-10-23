@@ -231,7 +231,9 @@ export function LeadForm({
         <Button variant="tan" disabled={status === "sending" || reading} className="w-full sm:w-auto">
           {status === "sending" ? "Sending..." : shots.length ? "Get my ballpark price" : "Request a free estimate"}
         </Button>
-        <p className={hint}>No obligation. We reply during work hours, Monday to Friday.</p>
+        <p className={hint}>
+          No obligation. We reply during work hours, Monday to Friday.{site.hic && <> PA HIC #{site.hic}.</>}
+        </p>
       </div>
       {status === "error" && (
         <p className={`text-[0.95rem] text-danger ${compact ? "" : "sm:col-span-2"}`} role="alert">

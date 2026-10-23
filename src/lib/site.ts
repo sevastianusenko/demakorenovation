@@ -22,7 +22,7 @@ export const site = {
   hoursText: "Monday to Friday, 8:00 am to 5:00 pm",
   openingHours: ["Mo-Fr 08:00-17:00"],
   // PA Home Improvement Contractor registration. null hides every HIC line on the site.
-  hic: null as string | null, // TODO: get the PA HIC number from the client
+  hic: "PA233543" as string | null,
   hicUrl: "https://hicsearch.attorneygeneral.gov/",
   google: {
     rating: 5.0,
