@@ -3,12 +3,11 @@ export const site = {
   name: "D&E Mako Renovation",
   legalName: "D&E Mako LLC", // from the logo; TODO confirm the registered entity name
   url: "https://demakorenovations.com",
-  // TODO: (509) is a Washington State area code. It matches the Google Business Profile today,
-  // so it stays until the client confirms a local 717/610 number.
-  phone: "(509) 530-8685",
-  phoneHref: "tel:+15095308685",
-  phoneE164: "+1-509-530-8685",
-  smsHref: "sms:+15095308685",
+  // Keep in sync with the Google Business Profile and every directory listing.
+  phone: "(717) 205-5995",
+  phoneHref: "tel:+17172055995",
+  phoneE164: "+1-717-205-5995",
+  smsHref: "sms:+17172055995",
   email: "demakorenovation@gmail.com",
   address: {
     street: "", // service-area business: no street address is published on the GBP
