@@ -43,6 +43,16 @@ const serviceTiles: [string, string][] = [
   ["commercial", "img-7207"],
 ];
 
+// Hero collage: finished work only, no captions. [photo, grid span on a 6-column grid]
+const heroPhotos: [string, string][] = [
+  ["img-6459", "col-span-4 row-span-2"],
+  ["img-7287", "col-span-2"],
+  ["img-5546", "col-span-2"],
+  ["img-8002", "col-span-2"],
+  ["img-4582", "col-span-2"],
+  ["img-5005", "col-span-2"],
+];
+
 // The same wall photographed before and after, from the camera rolls of real jobs.
 const pairs = [
   { before: "img-4995", after: "img-5005", title: "New siding on a brick ranch", note: "Stripped to the sheathing, wrapped and sided in white lap siding with new trim.", href: "/projects/siding-windows-doors-broomall/" },
@@ -57,11 +67,11 @@ const steps = [
   { t: "One crew, start to finish", d: "The same carpenters every day, the site cleaned daily, and a walk-through together at the end." },
 ];
 
-function Stars({ className = "" }: { className?: string }) {
+function Stars({ className = "", size = 16 }: { className?: string; size?: number }) {
   return (
     <span className={`inline-flex gap-0.5 text-tan ${className}`} aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+        <svg key={i} width={size} height={size} viewBox="0 0 20 20" fill="currentColor">
           <path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" />
         </svg>
       ))}
@@ -87,14 +97,12 @@ function PairImage({ p, label, sizes }: { p: Photo; label: string; sizes: string
 }
 
 export default function Home() {
-  const before = photo("img-5214");
-  const after = photo("img-7281");
   const [lead, second] = reviews;
   const posts = getPosts();
 
   return (
     <>
-      {/* Hero: the promise on the left, one wall before and after on the right */}
+      {/* Hero: the promise on the left, finished work on the right */}
       <section className="overflow-hidden bg-paper">
         <div className={`${wrap} grid items-center gap-14 pb-16 pt-10 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pb-20 lg:pt-14`}>
           <div>
@@ -125,43 +133,33 @@ export default function Home() {
             </ul>
           </div>
 
-          <figure className="relative pb-10 pl-6 sm:pl-10 lg:pb-12">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-card bg-mist shadow-[0_30px_70px_-35px_rgb(18_17_15/0.45)]">
-              <Image src={after.src} alt={after.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
-              <span className="absolute right-4 top-4">
-                <Tag>After · {after.month}</Tag>
-              </span>
-            </div>
-            <div className="absolute bottom-0 left-0 w-[50%] sm:w-[42%] overflow-hidden rounded-[16px] border-[5px] border-white bg-mist shadow-[0_20px_40px_-20px_rgb(18_17_15/0.5)]">
-              <div className="relative aspect-[4/3]">
-                <Image src={before.src} alt={before.alt} fill sizes="(min-width: 1024px) 20vw, 42vw" className="object-cover" />
-                <span className="absolute left-2 top-2">
-                  <Tag dark>Before · {before.month}</Tag>
-                </span>
-              </div>
-            </div>
-            <figcaption className="ml-[54%] mt-4 sm:ml-[46%] text-[0.92rem] leading-snug text-ink-mute">
-              The same gambrel wall in Lower Merion: bare boards in May, new lap siding and trim by December.{" "}
-              <Link href="/projects/lap-siding-cedar-shake-gambrel-lower-merion/" className="font-semibold text-ink underline decoration-tan decoration-2 underline-offset-4">
-                See the job
-              </Link>
-            </figcaption>
-          </figure>
+          <div className="grid auto-rows-[88px] grid-cols-6 gap-2.5 sm:auto-rows-[130px] sm:gap-3 lg:auto-rows-[150px]">
+            {heroPhotos.map(([id, span], i) => {
+              const p = photo(id);
+              return (
+                <div key={id} className={`relative overflow-hidden rounded-[14px] bg-mist sm:rounded-card ${span}`}>
+                  <Image src={p.src} alt={p.alt} fill priority={i < 2} sizes={i === 0 ? "(min-width: 1024px) 34vw, 66vw" : "(min-width: 1024px) 17vw, 33vw"} className="object-cover" />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Facts: four things a homeowner checks first */}
+      {/* Facts: the three promises the client wants up front */}
       <section className="bg-night text-white">
-        <dl className={`${wrap} grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4`}>
+        <dl className={`${wrap} grid gap-y-8 py-10 sm:grid-cols-3`}>
           {[
-            [`${site.google.rating.toFixed(1)} ★`, "Rating on Google"],
-            [String(projects.length), "Jobs on this site, with photos"],
-            ["7", "Counties around Ephrata"],
-            ["1 day", "To answer a call or message"],
-          ].map(([v, l]) => (
+            { v: <Stars size={34} className="h-[clamp(1.8rem,1.4rem+1.2vw,2.5rem)] items-center gap-1" />, l: "5-star rating on Google", sr: "5 stars" },
+            { v: "1 day", l: "To answer a call or message", sr: "" },
+            { v: "100%", l: "Done the way you want it", sr: "" },
+          ].map(({ v, l, sr }) => (
             <div key={l} className="border-l border-white/15 pl-5">
               <dt className="sr-only">{l}</dt>
-              <dd className="display text-[clamp(1.8rem,1.4rem+1.2vw,2.5rem)] font-bold leading-none text-white">{v}</dd>
+              <dd className="display text-[clamp(1.8rem,1.4rem+1.2vw,2.5rem)] font-bold leading-none text-white">
+                {v}
+                {sr && <span className="sr-only">{sr}</span>}
+              </dd>
               <dd className="mt-2 text-[0.92rem] text-white/65">{l}</dd>
             </div>
           ))}
