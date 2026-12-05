@@ -10,6 +10,7 @@ import { reviews } from "@/content/reviews";
 import { Button, ArrowIcon } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { LeadForm } from "@/components/LeadForm";
+import { getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} | Exterior & Finish Carpentry Contractor, PA` },
@@ -89,6 +90,7 @@ export default function Home() {
   const before = photo("img-5214");
   const after = photo("img-7281");
   const [lead, second] = reviews;
+  const posts = getPosts();
 
   return (
     <>
@@ -323,31 +325,65 @@ export default function Home() {
 
       {/* Service area */}
       <section className="bg-mist">
-        <div className={`${wrap} grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.5fr]`}>
+        <div className={`${wrap} grid gap-8 py-14 md:py-16 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-14`}>
           <div>
             <p className="eyebrow">Service area</p>
-            <h2 className="mt-3 text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">Based in Ephrata, working in seven counties</h2>
-            <p className="mt-5 max-w-md text-[1.05rem]">Our shop is in Lancaster County. If your town is not listed, call and ask: if we can do the job well, we will say so.</p>
-            <div className="mt-8">
-              <Button href="/service-area/" variant="dark">
-                All service areas
-              </Button>
-            </div>
+            <h2 className="mt-3 text-[clamp(1.6rem,1.3rem+1vw,2.1rem)]">Based in Ephrata, working in seven counties</h2>
+            <p className="mt-3 max-w-md text-[0.98rem] text-ink-mute">
+              Town not listed? Call{" "}
+              <a href={site.phoneHref} className="font-bold text-ink underline decoration-tan decoration-2 underline-offset-4">
+                {site.phone}
+              </a>{" "}
+              and ask.
+            </p>
           </div>
-          <ul className="divide-y divide-ink/12 border-y border-ink/12">
+          <ul className="flex flex-wrap gap-2.5">
             {areas.map((a) => (
               <li key={a.slug}>
-                <Link href={`/service-area/${a.slug}/`} className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
-                  <div>
-                    <h3 className="text-[1.2rem] group-hover:text-tan-ink">{a.name}</h3>
-                    <p className="mt-1 text-[0.93rem] text-ink-mute">{a.towns.slice(0, 5).join(", ")} and nearby</p>
-                  </div>
-                  <span className="mono flex items-center gap-3 text-[0.72rem] uppercase text-ink">
-                    {a.drive}
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      <ArrowIcon />
-                    </span>
-                  </span>
+                <Link
+                  href={`/service-area/${a.slug}/`}
+                  className="inline-flex items-center gap-2 rounded-pill border border-ink/15 bg-white px-4 py-2.5 text-[0.95rem] font-semibold text-ink transition-colors hover:border-night hover:bg-night hover:text-white"
+                >
+                  {a.name.replace(" County", "")}
+                  <span className="mono text-[0.66rem] font-medium uppercase opacity-60">{a.drive === "Home base" ? "home" : a.drive.replace("About ", "").replace(" minutes", " min").replace("an hour and a quarter", "1¼ hr").replace("an hour", "1 hr")}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/service-area/" className="inline-flex items-center gap-2 rounded-pill bg-night px-4 py-2.5 text-[0.95rem] font-semibold text-white hover:bg-coal">
+                All areas <ArrowIcon />
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Guides from the blog */}
+      <section className="bg-paper">
+        <div className={`${wrap} py-20 md:py-24`}>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow">Guides</p>
+              <h2 className={`mt-3 ${h2}`}>Before you hire anyone, read this</h2>
+            </div>
+            <Link href="/blog/" className="mono text-[0.8rem] uppercase text-ink underline decoration-tan decoration-2 underline-offset-[6px]">
+              All {posts.length} guides
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {posts.slice(0, 3).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}/`} className="group block">
+                  {p.hero && (
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-mist">
+                      <Image src={photo(p.hero).src} alt={photo(p.hero).alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    </div>
+                  )}
+                  <p className="mono mt-5 text-[0.7rem] uppercase text-tan-ink">
+                    {serviceBySlug(p.service)?.name ?? "Guide"} · {Math.max(3, Math.round(p.words / 230))} min read
+                  </p>
+                  <h3 className="mt-2 text-[1.25rem] group-hover:text-tan-ink">{p.title}</h3>
+                  <p className="mt-2 line-clamp-3 text-[0.97rem]">{p.excerpt.replace(/[.,;:]\.\.\.$/, "...")}</p>
                 </Link>
               </li>
             ))}
@@ -356,7 +392,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-paper">
+      <section className="bg-cloud">
         <div className={`${wrap} py-20 md:py-24`}>
           <Faq title="Before you call" items={homeFaqs} />
         </div>
