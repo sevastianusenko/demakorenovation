@@ -2,7 +2,7 @@
 title: "Rotted window sill: repair or replace, and how it is done right"
 seo_title: "Rotted Window Sill Repair or Replacement: Cost & How-To 2026"
 description: "How to tell if a rotted window sill can be repaired with epoxy or needs replacing, what each costs in 2026, and how it is done right."
-service: "exterior-trim"
+service: "wood-rot-repair"
 date: "2026-10-11"
 ---
 

@@ -2,7 +2,7 @@
 title: "Composite deck cost in Pennsylvania: per square foot, all in"
 seo_title: "Composite Deck Cost 2026: Trex Per Sq Ft, Framing, Railing PA"
 description: "What a composite deck costs in 2026, per square foot and all in: Trex lines, framing, stairs, railing and Pennsylvania deck permit rules."
-service: "porches-decks"
+service: "composite-decks"
 date: "2026-10-11"
 ---
 

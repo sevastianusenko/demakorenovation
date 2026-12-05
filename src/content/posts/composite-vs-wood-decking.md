@@ -2,7 +2,7 @@
 title: "Composite vs wood decking for a Pennsylvania deck or porch"
 seo_title: "Composite vs Wood Decking: Cost, Upkeep & What Lasts in PA"
 description: "Composite, PVC and pressure-treated decking compared on cost, upkeep and lifespan, plus the footings, ledger and framing that decide how long a deck lasts."
-service: "porches-decks"
+service: "composite-decks"
 date: "2026-10-10"
 ---
 

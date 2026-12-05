@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { services } from "@/content/services";
+import { allServices } from "@/content/services";
 import { areas } from "@/content/areas";
 import { cities } from "@/content/cities";
 import { projects } from "@/content/projects";
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/about/"), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.6 },
     { url: u("/contact/"), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.7 },
   ];
-  for (const s of services) entries.push({ url: u(`/${s.slug}/`), lastModified: LAUNCH, changeFrequency: "monthly", priority: 0.9 });
+  for (const s of allServices) entries.push({ url: u(`/${s.slug}/`), lastModified: LAUNCH, changeFrequency: "monthly", priority: 0.9 });
   for (const a of areas) entries.push({ url: u(`/service-area/${a.slug}/`), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.6 });
   for (const c of cities) entries.push({ url: u(`/service-area/${c.county}/${c.slug}/`), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.6 });
   for (const p of projects) entries.push({ url: u(`/projects/${p.slug}/`), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.7 });

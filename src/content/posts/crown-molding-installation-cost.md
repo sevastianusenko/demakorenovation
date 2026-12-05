@@ -2,7 +2,7 @@
 title: "Crown molding installation cost: per foot, per room, and why corners matter"
 seo_title: "Crown Molding Installation Cost 2026: Per Foot & Per Room"
 description: "What crown molding costs installed in 2026, per foot and per room, and how material, ceiling height and corners change the price."
-service: "finish-carpentry"
+service: "crown-molding-installation"
 date: "2026-10-11"
 ---
 

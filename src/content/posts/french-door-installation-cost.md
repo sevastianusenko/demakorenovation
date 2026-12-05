@@ -2,7 +2,7 @@
 title: "French door installation cost: existing openings, new openings and sidelights"
 seo_title: "French Door Installation Cost 2026: Existing or New Opening"
 description: "What French doors cost installed in 2026, exterior and interior, in an existing opening or a new one, and what sidelights, transoms and stone walls add."
-service: "doors"
+service: "patio-french-door-installation"
 date: "2026-10-11"
 ---
 

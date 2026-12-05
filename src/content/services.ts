@@ -1,7 +1,10 @@
 import type { Faq } from "@/lib/site";
+import { subServices } from "./services-sub";
 
 export type Service = {
   slug: string;
+  parent?: string; // slug of the main service this narrow page sits under
+  lower?: string; // lower-case name for headings, when the name has a brand in it
   name: string; // short name used in nav, cards and the lead form
   title: string; // <title>, without the brand suffix
   description: string; // meta description
@@ -10,7 +13,7 @@ export type Service = {
   card: string; // one or two sentences for service cards
   hero: string; // photo key
   intro: string[];
-  included: { t: string; d: string }[];
+  included: { t: string; d: string; href?: string }[];
   notHere: { slug: string; why: string }[];
   table?: { caption: string; head: string[]; rows: string[][] };
   steps: { t: string; d: string }[];
@@ -38,7 +41,7 @@ export const services: Service[] = [
     ],
     included: [
       { t: "Full siding replacement", d: "Old siding off, sheathing checked board by board, housewrap or ZIP System, flashing, new siding and trim." },
-      { t: "Fiber cement and James Hardie siding", d: "Lap, panel, board and batten and shingle profiles, cut and fastened to the manufacturer's spec so the warranty holds." },
+      { t: "Fiber cement and James Hardie siding", d: "Lap, panel, board and batten and shingle profiles, cut and fastened to the manufacturer's spec so the warranty holds.", href: "/james-hardie-siding-installation/" },
       { t: "Vinyl and LP SmartSide", d: "Lower-cost options installed with proper starter strips, J-channel and room for expansion, so the panels do not buckle in summer." },
       { t: "Cedar shake gables and accents", d: "Real cedar or fiber cement shakes on gables, dormers and bays, the way older houses around here were built." },
       { t: "Siding repair", d: "Matching and replacing damaged boards, fixing water damage behind the siding, and resetting loose or cracked pieces." },
@@ -153,7 +156,7 @@ export const services: Service[] = [
     ],
     included: [
       { t: "Front and entry door replacement", d: "Fiberglass, steel and wood entry doors, with or without sidelights and transoms, including the frame." },
-      { t: "French and patio doors", d: "Swing French doors and sliding patio doors, including converting one to the other and widening openings." },
+      { t: "French and patio doors", d: "Swing French doors and sliding patio doors, including converting one to the other and widening openings.", href: "/patio-french-door-installation/" },
       { t: "Storm doors", d: "Full-view and ventilating storm doors fitted to the existing entry so they close and latch cleanly." },
       { t: "Threshold and sill repair", d: "Rotten sills, door jambs and subfloor under the threshold replaced before the new door goes in." },
       { t: "Interior doors", d: "Pre-hung and slab doors, closet doors and pocket doors, hung and cased as part of finish carpentry." },
@@ -207,9 +210,9 @@ export const services: Service[] = [
       "We also do the finer work: built-up rake boards with a return, like on the stucco farmhouse in Newtown Square, window sills rebuilt on stucco walls in Lower Merion, crown and frieze details on gables, and aluminum window capping bent on site for houses that want a no-paint finish.",
     ],
     included: [
-      { t: "Fascia and soffit replacement", d: "Rotted fascia and soffit out, sub-fascia and rafter tails repaired, new PVC or aluminum fascia and vented soffit." },
+      { t: "Fascia and soffit replacement", d: "Rotted fascia and soffit out, sub-fascia and rafter tails repaired, new PVC or aluminum fascia and vented soffit.", href: "/soffit-fascia-repair/" },
       { t: "AZEK and PVC trim", d: "Corner boards, casings, rakes, frieze and water tables in cellular PVC, glued and fastened so the joints stay tight." },
-      { t: "Rotted wood repair", d: "Soft sills, brick molds, casings and posts cut out and replaced, with the cause of the water fixed." },
+      { t: "Rotted wood repair", d: "Soft sills, brick molds, casings and posts cut out and replaced, with the cause of the water fixed.", href: "/wood-rot-repair/" },
       { t: "Aluminum trim capping", d: "Window and door trim wrapped in custom-bent aluminum coil for a finish that never needs paint." },
       { t: "Rake and gable details", d: "Built-up rakes, returns, crown and gable trim on older houses, matched to what was there." },
       { t: "Window sill rebuilds", d: "Rotted sills on stucco, brick and stone walls rebuilt in PVC with flashing behind." },
@@ -263,9 +266,9 @@ export const services: Service[] = [
       "We work with paint-grade poplar and MDF, stain-grade oak and maple, and PVC in wet rooms. If your house has old trim profiles, we match them from stock moldings or build them up from several pieces.",
     ],
     included: [
-      { t: "Crown molding", d: "Single and built-up crown, coped and fitted to ceilings that are not level." },
+      { t: "Crown molding", d: "Single and built-up crown, coped and fitted to ceilings that are not level.", href: "/crown-molding-installation/" },
       { t: "Baseboard and casing", d: "New or matched to existing profiles, scribed to floors, with mitered returns and proper reveals." },
-      { t: "Wainscoting and paneling", d: "Picture-frame, raised panel, flat panel and board and batten, laid out so panels come out even." },
+      { t: "Wainscoting and paneling", d: "Picture-frame, raised panel, flat panel and board and batten, laid out so panels come out even.", href: "/wainscoting-installation/" },
       { t: "Stair trim and railings", d: "Skirt boards, treads and risers, balusters, newel posts and handrails." },
       { t: "Interior doors", d: "Pre-hung and slab doors, closet and French doors, hung and cased." },
       { t: "Coffered and beamed ceilings", d: "Box beams and coffers laid out to the room and the light fixtures." },
@@ -374,9 +377,9 @@ export const services: Service[] = [
       { t: "Covered front porches", d: "New porches and porch rebuilds with footings, framing, roof, columns, ceiling and railings." },
       { t: "Porticos and entry roofs", d: "Small roofs over doors with brackets or columns, tied into the house and flashed." },
       { t: "Timber truss porches", d: "Exposed timber trusses and tongue and groove ceilings for a craftsman look." },
-      { t: "Composite decks", d: "New decks and deck replacements with composite decking, hidden fasteners and new railings." },
+      { t: "Composite decks", d: "New decks and deck replacements with composite decking, hidden fasteners and new railings.", href: "/composite-decks/" },
       { t: "Steps and landings", d: "Composite or stone-faced steps with proper rise and run and graspable handrails." },
-      { t: "Porch repair", d: "Rotted posts, beams, floors and ceilings replaced, sagging roofs supported and leveled." },
+      { t: "Porch repair", d: "Rotted posts, beams, floors and ceilings replaced, sagging roofs supported and leveled.", href: "/porch-column-replacement/" },
     ],
     notHere: [
       { slug: "dormers-additions", why: "You want an enclosed addition, sunroom or dormer rather than an open porch." },
@@ -560,5 +563,8 @@ export const services: Service[] = [
   },
 ];
 
-export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
+/** Main services plus the narrow pages under them. `services` alone stays the list for menus, footers and forms. */
+export const allServices: Service[] = [...services, ...subServices];
+export const serviceBySlug = (slug: string) => allServices.find((s) => s.slug === slug);
+export const subServicesOf = (parent: string) => subServices.filter((s) => s.parent === parent);
 export const serviceSlugs = services.map((s) => s.slug);

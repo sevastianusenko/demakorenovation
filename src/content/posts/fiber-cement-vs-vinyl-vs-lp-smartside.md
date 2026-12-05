@@ -2,7 +2,7 @@
 title: "Fiber cement vs vinyl vs LP SmartSide: which siding fits your house"
 seo_title: "Fiber Cement vs Vinyl vs LP SmartSide Siding: Honest Comparison"
 description: "Fiber cement (James Hardie), vinyl and LP SmartSide siding compared for Pennsylvania houses: looks, cost, upkeep, lifespan and where each one fits."
-service: "siding"
+service: "james-hardie-siding-installation"
 date: "2026-10-10"
 ---
 

@@ -2,7 +2,7 @@
 title: "Soffit and fascia repair: causes, cost and how it is done right"
 seo_title: "Soffit and Fascia Repair Cost & Guide: Rot, Gutters, Ice Dams"
 description: "Why fascia rots behind gutters, what soffit and fascia repair costs per foot, and how to fix it so it does not come back. Fascia vs soffit vs frieze explained."
-service: "exterior-trim"
+service: "soffit-fascia-repair"
 date: "2026-10-10"
 ---
 

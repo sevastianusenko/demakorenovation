@@ -2,7 +2,7 @@
 title: "Wainscoting installation cost: styles, prices and stairwells"
 seo_title: "Wainscoting Installation Cost 2026: Per Sq Ft, Styles, Stairs"
 description: "What wainscoting costs installed in 2026 by style, per square foot and per room, why stairwells cost more, and how layout is planned."
-service: "finish-carpentry"
+service: "wainscoting-installation"
 date: "2026-10-11"
 ---
 

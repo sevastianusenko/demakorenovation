@@ -2,7 +2,7 @@
 title: "Fiber cement siding cost in Pennsylvania: what you actually pay for"
 seo_title: "Fiber Cement Siding Cost in PA: Per Square Foot & Whole House"
 description: "What fiber cement and James Hardie siding cost installed in Pennsylvania, what pushes the price up or down, and how long it lasts. From an installer."
-service: "siding"
+service: "james-hardie-siding-installation"
 date: "2026-10-10"
 ---
 

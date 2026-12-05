@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site, fitTitle } from "@/lib/site";
-import { services, serviceBySlug } from "@/content/services";
+import { allServices, serviceBySlug, subServicesOf } from "@/content/services";
 import { projectBySlug } from "@/content/projects";
 import { photo } from "@/content/photos";
 import { getPosts } from "@/lib/posts";
@@ -18,7 +18,7 @@ import { h2, TextLink, HeroSlices, WorkBento, Steps, ReviewQuote, Estimate } fro
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return allServices.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -39,13 +39,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const s = serviceBySlug(slug);
   if (!s) notFound();
+  const parent = s.parent ? serviceBySlug(s.parent) : undefined;
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services/" },
+    ...(parent ? [{ name: parent.name, href: `/${parent.slug}/` }] : []),
     { name: s.name, href: `/${s.slug}/` },
   ];
-  const guides = getPosts().filter((p) => p.service === s.slug);
-  const lower = s.name.toLowerCase();
+  const narrow = subServicesOf(s.slug);
+  // A main service also lists the guides that belong to its narrow pages.
+  const guideSlugs = [s.slug, ...narrow.map((n) => n.slug)];
+  const guides = getPosts().filter((p) => guideSlugs.includes(p.service));
+  const lower = s.lower ?? s.name.toLowerCase();
   const g = s.gallery;
   // Hero shows three different photos of this service; the intro photo is the next one that is not in the hero.
   const heroIds = [s.hero, ...g.filter((id) => id !== s.hero)].slice(0, 3);
@@ -117,12 +122,44 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <ul className="grid gap-x-10 sm:grid-cols-2">
               {s.included.map((it) => (
                 <li key={it.t} className="border-t border-ink/15 py-7">
-                  <h3 className="text-[1.25rem]">{it.t}</h3>
+                  <h3 className="text-[1.25rem]">
+                    {it.href ? (
+                      <Link href={it.href} className="underline decoration-tan decoration-2 underline-offset-4 hover:text-tan-ink">
+                        {it.t}
+                      </Link>
+                    ) : (
+                      it.t
+                    )}
+                  </h3>
                   <p className="mt-2.5">{it.d}</p>
                 </li>
               ))}
             </ul>
           </div>
+
+          {narrow.length > 0 && (
+            <div className="mt-16 border-t border-ink/15 pt-12">
+              <h3 className="mb-8 text-[clamp(1.4rem,1.15rem+1vw,2rem)]">Specific {lower} jobs</h3>
+              <ul className="grid gap-4 md:grid-cols-3">
+                {narrow.map((o) => {
+                  const p = photo(o.hero);
+                  return (
+                    <li key={o.slug}>
+                      <Link href={`/${o.slug}/`} className="group flex h-full gap-4 rounded-card bg-white p-3 pr-5 transition-shadow hover:shadow-[0_10px_30px_-12px_rgb(18_17_15/0.3)]">
+                        <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[14px] bg-night">
+                          <Image src={p.src} alt="" fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
+                        </span>
+                        <span className="flex flex-col justify-center py-1">
+                          <span className="font-display text-[1.1rem] font-bold text-ink group-hover:text-tan-ink">{o.name} →</span>
+                          <span className="mt-1 text-[0.92rem] leading-snug text-ink-mute">{o.card}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
           {s.notHere.length > 0 && (
             <div className="mt-16 border-t border-ink/15 pt-12">

@@ -2,7 +2,7 @@
 title: "Porch column replacement: cost, materials and doing it safely"
 seo_title: "Porch Column Replacement Cost 2026: Structural, PVC, Wood"
 description: "What porch column replacement costs in 2026, why columns rot at the bottom, structural columns vs wraps, and how the roof is held up."
-service: "porches-decks"
+service: "porch-column-replacement"
 date: "2026-10-11"
 ---
 

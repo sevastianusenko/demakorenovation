@@ -2,7 +2,7 @@
 title: "Sliding patio door replacement cost: vinyl, fiberglass and the sill"
 seo_title: "Sliding Patio Door Replacement Cost 2026: Vinyl vs Fiberglass"
 description: "What a sliding patio door replacement costs in 2026, vinyl versus fiberglass versus wood-clad, why the sill and subfloor matter, and when repair is enough."
-service: "doors"
+service: "patio-french-door-installation"
 date: "2026-10-11"
 ---
 
