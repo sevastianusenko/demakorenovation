@@ -23,6 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const a of areas) entries.push({ url: u(`/service-area/${a.slug}/`), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.6 });
   for (const c of cities) entries.push({ url: u(`/service-area/${c.county}/${c.slug}/`), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.6 });
   for (const p of projects) entries.push({ url: u(`/projects/${p.slug}/`), lastModified: LAUNCH, changeFrequency: "yearly", priority: 0.7 });
-  for (const p of getPosts()) entries.push({ url: u(`/blog/${p.slug}/`), lastModified: new Date(p.modified || p.date), changeFrequency: "yearly", priority: 0.5 });
+  for (const p of getPosts().filter((p) => !p.noindex)) entries.push({ url: u(`/blog/${p.slug}/`), lastModified: new Date(p.modified || p.date), changeFrequency: "yearly", priority: 0.5 });
   return entries;
 }

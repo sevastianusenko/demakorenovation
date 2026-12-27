@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: fitTitle(p.seoTitle || p.title),
     description: p.description,
     alternates: { canonical: `/blog/${p.slug}/` },
+    ...(p.noindex && { robots: { index: false, follow: true } }),
     openGraph: { type: "article", title: p.title, description: p.description, images: [{ url: p.hero ? `/photos/${p.hero}.jpg` : "/og-default.jpg" }], publishedTime: p.date, modifiedTime: p.modified },
   };
 }

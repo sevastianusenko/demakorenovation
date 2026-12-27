@@ -10,6 +10,7 @@ export type Post = {
   hero: string; // key of the first {{photo:...}} in the body, or empty
   date: string; // YYYY-MM-DD
   modified: string;
+  noindex: boolean; // hidden from Google and left out of the sitemap
   words: number;
   body: string; // markdown
   excerpt: string;
@@ -63,6 +64,7 @@ export function getPosts(): Post[] {
       service: meta.service || "",
       date: (meta.date || "").slice(0, 10),
       modified: (meta.modified || meta.date || "").slice(0, 10),
+      noindex: meta.noindex === "true",
       words: text.split(" ").length,
       body,
       hero: /\{\{photo:([a-z0-9-]+)\}\}/.exec(body)?.[1] ?? "",
