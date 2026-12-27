@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { services } from "@/content/services";
 import { Button } from "./ui/Button";
@@ -38,6 +38,11 @@ export function LeadForm({
   const [error, setError] = useState("");
   const [shots, setShots] = useState<Shot[]>([]);
   const [reading, setReading] = useState(false);
+  // When the form appeared. The server turns away anything sent within a few seconds of that.
+  const openedAt = useRef<number | null>(null);
+  useEffect(() => {
+    openedAt.current = performance.now();
+  }, []);
 
   async function onPhotos(e: React.ChangeEvent<HTMLInputElement>) {
     const input = e.currentTarget;
@@ -88,7 +93,8 @@ export function LeadForm({
           town: data.get("town"),
           service: data.get("service"),
           message: data.get("message"),
-          company: data.get("company"),
+          leave_empty: data.get("leave_empty"),
+          elapsed: openedAt.current === null ? undefined : Math.round(performance.now() - openedAt.current),
           photos: shots.map((s) => s.data),
           source,
           page: typeof window !== "undefined" ? window.location.pathname : "",
@@ -126,9 +132,10 @@ export function LeadForm({
 
   return (
     <form onSubmit={onSubmit} className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"} ${dark ? "on-dark" : ""}`} noValidate>
-      <div className="hidden" aria-hidden="true">
+      {/* Spam trap: off screen instead of display:none, because bots skip fields that are plainly hidden. */}
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label>
-          Company <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          Leave this field empty <input type="text" name="leave_empty" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       <div>

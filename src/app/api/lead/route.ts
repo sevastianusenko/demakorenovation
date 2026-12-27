@@ -12,9 +12,13 @@ type Lead = {
   message?: string;
   source?: string;
   page?: string;
-  company?: string;
+  leave_empty?: string;
+  elapsed?: unknown;
   photos?: unknown;
 };
+
+// Nobody fills in a name and phone this soon after the form appears.
+const MIN_FILL_MS = 3000;
 
 // The form shrinks photos to ~1400 px JPEGs; anything else or anything bigger is dropped.
 const MAX_PHOTOS = 6;
@@ -40,8 +44,20 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
 
-  // Honeypot: bots fill the hidden company field. Pretend success.
-  if (clean(body.company, 10)) return NextResponse.json({ ok: true });
+  // Spam checks. The log lines give the reason only, never what the person typed.
+  // Honeypot: only bots reach the off-screen field. Pretend success.
+  if (clean(body.leave_empty, 10)) {
+    console.warn("[lead] dropped: hidden field filled");
+    return NextResponse.json({ ok: true });
+  }
+  // Too fast: ask for a second press instead of dropping it, so a real person never loses a request.
+  const elapsed = typeof body.elapsed === "number" ? body.elapsed : null;
+  if (elapsed !== null && elapsed < MIN_FILL_MS) {
+    console.warn(`[lead] rejected: sent after ${Math.round(elapsed)} ms`);
+    return NextResponse.json({ ok: false, error: "That was fast. Please press the button once more to send." }, { status: 422 });
+  }
+  // No timing means a script, or a page opened before this check existed. Let it through, but note it.
+  if (elapsed === null) console.warn("[lead] accepted without timing");
 
   const lead = {
     name: clean(body.name, 120),
