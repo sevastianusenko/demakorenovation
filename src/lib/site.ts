@@ -2,7 +2,8 @@
 export const site = {
   name: "D&E Mako Renovation",
   legalName: "D&E Mako LLC", // from the logo; TODO confirm the registered entity name
-  url: "https://demakorenovations.com",
+  // With www: the bare domain redirects here, so canonicals and the sitemap must match.
+  url: "https://www.demakorenovations.com",
   // Keep in sync with the Google Business Profile and every directory listing.
   phone: "(717) 205-5995",
   phoneHref: "tel:+17172055995",
@@ -25,7 +26,7 @@ export const site = {
   hicUrl: "https://hicsearch.attorneygeneral.gov/",
   google: {
     rating: 5.0,
-    count: 3,
+    count: 4,
     placeId: "ChIJ9exSnEL34qURsRdaP5t7ZHo",
     mapsUrl: "https://maps.google.com/?cid=8819309877011290033",
     reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJ9exSnEL34qURsRdaP5t7ZHo",
